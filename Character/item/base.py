@@ -1,3 +1,5 @@
+item_lib = {"lib":{"wood_sword":{"type":"weapon", "effect":"slash", "damage":10}}}
+
 class Wepon:
     def __init__(self, data):
         self.effect = data[0]
@@ -19,23 +21,8 @@ class Cion:
     def __init__(self, quontity):
         self.quontity = quontity
 
-    def add(self, amount):
-        self.quontity += amount
-    
-    def remove(self, amount):
-        if amount > self.quontity:
-            raise ValueError("Not enough cions")
-        self.quontity -= amount
-
-    def set (self, amount, dev = False):
-        if dev != False:
-            self.quontity = amount
-        else:
-            raise ValueError("You can only set cions in dev mode")
-            
-
-
-class helling:
+   
+class Helling:
     def __init__(self, amount):
         self.amount = amount
 
@@ -60,7 +47,7 @@ class Consumable:
     def __init__(self, type, data = []):
         self.type = type
         if type == "helling":
-            self.helling = helling(data[0])
+            self.helling = Helling(data[0])
         else:
             raise ValueError("Invalid consumable type")
 
@@ -71,20 +58,21 @@ class Consumable:
 
 
 class Item:
-    def __init__(self, name, type, weapon = [], equip = [], consumable = [], key_item = [], cion = []):
+    def __init__(self, name, tpe, quontity , weapon = [], equip = [], consumable = [], key_item = [], cion = []):
         self.name = name
         self.type = type
+        self.quontity = quontity
         if type == "weapon":
             self.weapon = Wepon()
         elif type == "equip":
-            self.equip = equip
+            self.equip = Equip()
         elif type == "consumable":
-            self.consumable = consumable
+            self.consumable = Consumable()
 
         elif type == "key_item":
-            self.key_item = key_item
+            self.key_item = Key_item()
         elif type == "cion":
-            self.cion = cion    
+            self.cion = Cion()    
         else:
             raise ValueError("Invalid item type")
         
