@@ -1,6 +1,7 @@
 import os
 import text_UI.base as text_UI
 import text_UI.options as Options
+import text_UI.combat_test as ct
 
 def clear_console():
     """Clears the console screen based on the operating system."""
@@ -20,6 +21,10 @@ def start_game():
 def options():
     clear_console()
     Options.start()
+
+def combat_test():
+    clear_console()
+    ct.start()
 
 
 def exit():

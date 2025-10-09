@@ -17,3 +17,5 @@ class combat:
             self.health = 0
             print(f"{self.name} has been defeated!")
     
+
+    
