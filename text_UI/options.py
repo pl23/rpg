@@ -1,6 +1,6 @@
 import os
 import text_UI.base as text_UI
-import text_UI.options as Options
+import text_UI.templit as Options
 
 
 def clear_console():
