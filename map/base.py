@@ -84,5 +84,4 @@ class entity_port_class(view_port_class):
     def update_entity(self, x, y, state):
         pass
 
-safdswef
 
