@@ -1,6 +1,7 @@
 import os
 import text_UI.base as text_UI
-import text_UI.options as Options
+import text_UI.templit as Options
+import text_UI.combat_test as ct
 
 def clear_console():
     """Clears the console screen based on the operating system."""
@@ -21,6 +22,10 @@ def options():
     clear_console()
     Options.start()
 
+def combat_test():
+    clear_console()
+    ct.start()
+
 
 def exit():
     global running
@@ -33,8 +38,8 @@ def start():
     while running:
         clear_console()
         
-        options_string = ["Start", "Options", "Exit"]
-        options_funcs = [start_game, options,exit ]
+        options_string = ["Start", "Options", "Exit" ,"test combat"]
+        options_funcs = [start_game, options, exit , combat_test]
         text_UI.update(options_string, options_funcs)
         text_UI.UI_selection_options()
         text_UI.execute_select()
